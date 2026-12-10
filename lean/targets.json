@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-001400-99F1-SainMannaPaulLinfKNumber",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 2$, show that a subset $A$ of the extreme points of the closed unit ball of $\\ell_\\infty^n$ is a K-set if and only if $\\operatorname{span}_{\\mathbb{R}} A=\\mathbb{R}^n$. In particular, the inclusion-minimal K-sets consisting of extreme points are exactly the bases consisting of such points. Determine the K-number by proving that $\\kappa(\\ell_\\infty^n)=n$. Show that an $n$-element K-set exists and that every finite K-set has at least $n$ elements.",
+          "title": "Koldobsky sets of extreme points and the K-number of real sup-norm spaces (Sain–Manna–Paul)",
+          "value": "The minimum gives the exact number of unit vectors needed to test local preservation of Birkhoff–James orthogonality and force a scalar isometry. The spanning criterion determines which subsets of the cube’s vertices suffice."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 2$，证明 $\\ell_\\infty^n$ 闭单位球的任意极点子集 $A$ 是 K-集当且仅当 $\\operatorname{span}_{\\mathbb{R}} A=\\mathbb{R}^n$。因此，由极点组成的按包含关系极小的 K-集恰为由这些极点组成的基。求 K-数并证明 $\\kappa(\\ell_\\infty^n)=n$，即证明存在恰含 $n$ 个点的 K-集，且每个有限 K-集至少含 $n$ 个点。",
+          "title": "实上确界范数空间的极点 Koldobsky 集与 K-数（Sain、Manna、Paul）",
+          "value": "最小基数给出用局部 Birkhoff–James 正交保持性迫使算子为等距映射的标量倍所需的确切单位向量数。张成判据刻画了哪些立方体顶点子集足以完成检验。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Debmalya Sain",
+          "Jayanta Manna",
+          "Kallol Paul"
+        ],
+        "locator": "§2, Section-II, p. 17, closing Open Question. This target takes the K-number subquestion and the extreme-point case of the classification subquestion in real dimensions n ≥ 2.",
+        "path": "README.md",
+        "prior_credit": "Proposition 2.1 and Remark 2.20(i) of the cited preprint give the lower bound n and the upper bound 2^(n−1). Remark 2.20(ii) exhibits a two-element K-set in dimension two and a three-element inclusion-minimal K-set containing non-extreme points. At the fixed commit, TrureTuring proves the spanning criterion for extreme-point subsets and the attained minimum n among all finite K-sets for n ≥ 2.",
+        "revision": "3685c1cfb306636315d1eecfbd71cada1de1adb9",
+        "sha256": "5f2eb5179e64b80028181287033e06adbb84d9264fd399b62a3613c3b3bf66a9"
+      },
+      "state": "preparing",
+      "target_digest": "ac0acc0d55f10be785df22d8e5ed8a38d8f763aa9d3c3299dda6c9eaf7fdb0a4"
+    }
+  }
 }
