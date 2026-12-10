@@ -24,6 +24,30 @@
           "value": "最小基数给出用局部 Birkhoff–James 正交保持性迫使算子为等距映射的标量倍所需的确切单位向量数。张成判据刻画了哪些立方体顶点子集足以完成检验。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension two is included. Scale zero covers the zero map. The lower bound also applies to finite K-sets containing non-extreme points.",
+        "correspondence": {
+          "conclusion": "The spanning equivalence gives the minimal-basis corollary. The other two conjuncts give the attained minimum n.",
+          "correspondence": "The finite Pi norm is the coordinate sup norm. Linear endomorphisms are bounded by finite dimensionality. The top real submodule is full span, and the Finset clauses express the minimum in Definition 3.",
+          "definitions": "Pages 2–3 define Birkhoff–James orthogonality, local preservation, K-sets, inclusion-minimality and the K-number. The target defines the predicates needed for the three proof obligations.",
+          "hypotheses": "Fix n ≥ 2 in the real sup-norm space. The first clause assumes that A consists of extreme points of the closed unit ball. The cardinality clauses use finite K-sets in the ambient sphere.",
+          "reviewer": "site-review-i6EE3kymacC4IApaB3z7M7jwskQl-AEtMTHl2CBlg8s",
+          "scope": "The classification concerns only sets of vertices. The classification involving non-extreme points on p. 17 and the general questions on p. 2 have separate coordinates.",
+          "source_statement": "Page 17 asks for the minimal K-sets and the K-number of the real sup-norm space. The frozen source takes the vertex case of the classification and the exact K-number in dimensions at least two."
+        },
+        "dependencies": "The target imports Mathlib and defines its own four predicates. The proof candidate uses TrureTuring at b253d330cf4d798996da941c53ba792e34f46e40.",
+        "domains": "The conjuncts use Fin n → ℝ with the sup norm for n ≥ 2, real scalars, and endomorphisms on that space.",
+        "evidence": {
+          "audit_sha256": "b4c12401b534961981ec8530721086e3a7f51122f54995008c888edc4dc155aa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7697e82ffbe679dca8df85ccb0349f07485f098c1efe08a4fec5913f808a8e42"
+        },
+        "nonvacuity": "Every allowed dimension has an n-element K-set, and its cardinality meets the lower bound.",
+        "preparer": "site-publication-3685c1cfb306636315d1eecfbd71cada1de1adb9",
+        "reviewer": "site-review-i6EE3kymacC4IApaB3z7M7jwskQl-AEtMTHl2CBlg8s",
+        "source_sha256": "5f2eb5179e64b80028181287033e06adbb84d9264fd399b62a3613c3b3bf66a9",
+        "target_digest": "ac0acc0d55f10be785df22d8e5ed8a38d8f763aa9d3c3299dda6c9eaf7fdb0a4"
+      },
       "source": {
         "authors": [
           "Debmalya Sain",
@@ -36,7 +60,7 @@
         "revision": "3685c1cfb306636315d1eecfbd71cada1de1adb9",
         "sha256": "5f2eb5179e64b80028181287033e06adbb84d9264fd399b62a3613c3b3bf66a9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ac0acc0d55f10be785df22d8e5ed8a38d8f763aa9d3c3299dda6c9eaf7fdb0a4"
     }
   }
