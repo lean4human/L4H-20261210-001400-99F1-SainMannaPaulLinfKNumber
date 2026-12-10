@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $X=\\ell_\\infty^n=(\\mathbb{R}^n,\\|\\cdot\\|_\\infty)$, where $\\|x\\|_\\infty=\\max_{1\\le i\\le n}|x_i|$, and let $S_X$ be its unit sphere.",
+      "id": "real-sup-norm-domain",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n →\n    (∀ A : Set (Fin n → ℝ), A ⊆ (Metric.closedBall (0 : Fin n → ℝ) 1).extremePoints ℝ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $x\\perp_B y$ if $\\|x\\|_\\infty\\le\\|x+t y\\|_\\infty$ for all $t\\in\\mathbb{R}$. A Koldobsky set, or K-set, is a subset $A\\subseteq S_X$ such that every linear $T:X\\to X$ satisfying $x\\perp_B y\\Rightarrow Tx\\perp_B Ty$ for all $x\\in A$ and $y\\in X$ is a scalar multiple of an isometry.",
+      "id": "birkhoff-james-orthogonality-and-preservation",
+      "lean_fragment": "∀ t : ℝ, ‖x‖ ≤ ‖x + t • y‖\n\n/-- `T` preserves Birkhoff–James orthogonality at `x`. -/\ndef LinfKNumberTarget.PreservesBJAt {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]\n    (T : E →ₗ[ℝ] E) (x : E) : Prop :=\n  ∀ y : E, LinfKNumberTarget.BJOrth x y → LinfKNumberTarget.BJOrth (T x) (T y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each such $T$, being a scalar multiple of an isometry is equivalent to having a real $c\\ge 0$ with $\\|Ty\\|_\\infty=c\\|y\\|_\\infty$ for all $y\\in X$.",
+      "id": "norm-scaling",
+      "lean_fragment": "∃ c : ℝ, 0 ≤ c ∧ ∀ y : E, ‖T y‖ = c * ‖y‖",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A Koldobsky set, or K-set, is a subset $A\\subseteq S_X$ such that every linear $T:X\\to X$ satisfying $x\\perp_B y\\Rightarrow Tx\\perp_B Ty$ for all $x\\in A$ and $y\\in X$ is a scalar multiple of an isometry.",
+      "id": "koldobsky-set",
+      "lean_fragment": "A ⊆ Metric.sphere (0 : E) 1 ∧\n    ∀ T : E →ₗ[ℝ] E, (∀ x ∈ A, LinfKNumberTarget.PreservesBJAt T x) → LinfKNumberTarget.IsScalarMulIsometry T",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n\\ge 2$, show that a subset $A$ of the extreme points of the closed unit ball of $\\ell_\\infty^n$ is a K-set if and only if $\\operatorname{span}_{\\mathbb{R}} A=\\mathbb{R}^n$.",
+      "id": "extreme-point-criterion",
+      "lean_fragment": "∀ A : Set (Fin n → ℝ), A ⊆ (Metric.closedBall (0 : Fin n → ℝ) 1).extremePoints ℝ →\n        (LinfKNumberTarget.IsKSet A ↔ Submodule.span ℝ A = ⊤)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In particular, the inclusion-minimal K-sets consisting of extreme points are exactly the bases consisting of such points.",
+      "id": "minimal-extreme-point-sets",
+      "lean_fragment": "∀ A : Set (Fin n → ℝ), A ⊆ (Metric.closedBall (0 : Fin n → ℝ) 1).extremePoints ℝ →\n        (LinfKNumberTarget.IsKSet A ↔ Submodule.span ℝ A = ⊤)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that an $n$-element K-set exists",
+      "id": "k-number-attainment",
+      "lean_fragment": "∃ A : Finset (Fin n → ℝ), A.card = n ∧ LinfKNumberTarget.IsKSet (A : Set (Fin n → ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every finite K-set has at least $n$ elements.",
+      "id": "k-number-lower-bound",
+      "lean_fragment": "∀ A : Finset (Fin n → ℝ), LinfKNumberTarget.IsKSet (A : Set (Fin n → ℝ)) → n ≤ A.card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3685c1cfb306636315d1eecfbd71cada1de1adb9",
+  "reading": {
+    "en": {
+      "contribution": "The target gives a spanning criterion for sets of cube vertices and determines the exact K-number in every real sup-norm dimension at least two.",
+      "credit": "Debmalya Sain, Jayanta Manna and Kallol Paul asked the original question on p. 17 of arXiv:2407.08900v1 and gave partial results. The fixed TrureTuring declaration establishes the frozen claim.",
+      "motivation": "The K-number measures the fewest unit vectors at which local Birkhoff–James orthogonality preservation forces a linear map to scale the norm.",
+      "statement": "For each integer $n\\ge 2$, show that a subset $A$ of the extreme points of the closed unit ball of $\\ell_\\infty^n$ is a K-set if and only if $\\operatorname{span}_{\\mathbb{R}} A=\\mathbb{R}^n$. In particular, the inclusion-minimal K-sets consisting of extreme points are exactly the bases consisting of such points. Determine the K-number by proving that $\\kappa(\\ell_\\infty^n)=n$. Show that an $n$-element K-set exists and that every finite K-set has at least $n$ elements.",
+      "title": "Koldobsky sets of extreme points and the K-number of real sup-norm spaces (Sain–Manna–Paul)"
+    },
+    "zh": {
+      "contribution": "冻结目标给出立方体极点子集的张成判据，并确定每个至少二维的实上确界范数空间中可达到的最小 K-集基数。",
+      "credit": "Debmalya Sain、Jayanta Manna 和 Kallol Paul 在 arXiv:2407.08900v1 第 17 页提出原题并给出部分结果。冻结范围内的命题由固定版本的 TrureTuring 声明证明。",
+      "motivation": "K-数衡量在多少个单位向量处检验局部 Birkhoff–James 正交保持，即可迫使线性映射按同一因子缩放范数。",
+      "statement": "对每个整数 $n\\ge 2$，证明 $\\ell_\\infty^n$ 闭单位球的任意极点子集 $A$ 是 K-集当且仅当 $\\operatorname{span}_{\\mathbb{R}} A=\\mathbb{R}^n$。因此，由极点组成的按包含关系极小的 K-集恰为由这些极点组成的基。求 K-数并证明 $\\kappa(\\ell_\\infty^n)=n$，即证明存在恰含 $n$ 个点的 K-集，且每个有限 K-集至少含 $n$ 个点。",
+      "title": "实上确界范数空间的极点 Koldobsky 集与 K-数（Sain、Manna、Paul）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-001400-99F1-SainMannaPaulLinfKNumber",
+  "review_scope": {
+    "boundary_cases": "Dimension two is included. Scale zero covers the zero map. The lower bound also applies to finite K-sets containing non-extreme points.",
+    "correspondence": {
+      "conclusion": "The spanning equivalence gives the minimal-basis corollary. The other two conjuncts give the attained minimum n.",
+      "correspondence": "The finite Pi norm is the coordinate sup norm. Linear endomorphisms are bounded by finite dimensionality. The top real submodule is full span, and the Finset clauses express the minimum in Definition 3.",
+      "definitions": "Pages 2–3 define Birkhoff–James orthogonality, local preservation, K-sets, inclusion-minimality and the K-number. The target defines the predicates needed for the three proof obligations.",
+      "hypotheses": "Fix n ≥ 2 in the real sup-norm space. The first clause assumes that A consists of extreme points of the closed unit ball. The cardinality clauses use finite K-sets in the ambient sphere.",
+      "reviewer": "site-review-i6EE3kymacC4IApaB3z7M7jwskQl-AEtMTHl2CBlg8s",
+      "scope": "The classification concerns only sets of vertices. The classification involving non-extreme points on p. 17 and the general questions on p. 2 have separate coordinates.",
+      "source_statement": "Page 17 asks for the minimal K-sets and the K-number of the real sup-norm space. The frozen source takes the vertex case of the classification and the exact K-number in dimensions at least two."
+    },
+    "dependencies": "The target imports Mathlib and defines its own four predicates. The proof candidate uses TrureTuring at b253d330cf4d798996da941c53ba792e34f46e40.",
+    "domains": "The conjuncts use Fin n → ℝ with the sup norm for n ≥ 2, real scalars, and endomorphisms on that space.",
+    "nonvacuity": "Every allowed dimension has an n-element K-set, and its cardinality meets the lower bound.",
+    "preparer": "site-publication-3685c1cfb306636315d1eecfbd71cada1de1adb9",
+    "reviewer": "site-review-i6EE3kymacC4IApaB3z7M7jwskQl-AEtMTHl2CBlg8s",
+    "source_sha256": "5f2eb5179e64b80028181287033e06adbb84d9264fd399b62a3613c3b3bf66a9",
+    "target_digest": "ac0acc0d55f10be785df22d8e5ed8a38d8f763aa9d3c3299dda6c9eaf7fdb0a4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Debmalya Sain",
+      "Jayanta Manna",
+      "Kallol Paul"
+    ],
+    "locator": "§2, Section-II, p. 17, closing Open Question. This target takes the K-number subquestion and the extreme-point case of the classification subquestion in real dimensions n ≥ 2.",
+    "path": "README.md",
+    "prior_credit": "Proposition 2.1 and Remark 2.20(i) of the cited preprint give the lower bound n and the upper bound 2^(n−1). Remark 2.20(ii) exhibits a two-element K-set in dimension two and a three-element inclusion-minimal K-set containing non-extreme points. At the fixed commit, TrureTuring proves the spanning criterion for extreme-point subsets and the attained minimum n among all finite K-sets for n ≥ 2.",
+    "revision": "3685c1cfb306636315d1eecfbd71cada1de1adb9",
+    "sha256": "5f2eb5179e64b80028181287033e06adbb84d9264fd399b62a3613c3b3bf66a9"
+  },
+  "source_digest": "5f2eb5179e64b80028181287033e06adbb84d9264fd399b62a3613c3b3bf66a9",
+  "sources": {
+    "README.md": {
+      "sha256": "5f2eb5179e64b80028181287033e06adbb84d9264fd399b62a3613c3b3bf66a9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Birkhoff–James orthogonality `x ⊥_B y`. -/\ndef LinfKNumberTarget.BJOrth {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E] (x y : E) : Prop :=\n  ∀ t : ℝ, ‖x‖ ≤ ‖x + t • y‖\n\n/-- `T` preserves Birkhoff–James orthogonality at `x`. -/\ndef LinfKNumberTarget.PreservesBJAt {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]\n    (T : E →ₗ[ℝ] E) (x : E) : Prop :=\n  ∀ y : E, LinfKNumberTarget.BJOrth x y → LinfKNumberTarget.BJOrth (T x) (T y)\n\n/-- `T` is a scalar multiple of an isometry. -/\ndef LinfKNumberTarget.IsScalarMulIsometry {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]\n    (T : E →ₗ[ℝ] E) : Prop :=\n  ∃ c : ℝ, 0 ≤ c ∧ ∀ y : E, ‖T y‖ = c * ‖y‖\n\n/-- Koldobsky set (K-set). -/\ndef LinfKNumberTarget.IsKSet {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E] (A : Set E) : Prop :=\n  A ⊆ Metric.sphere (0 : E) 1 ∧\n    ∀ T : E →ₗ[ℝ] E, (∀ x ∈ A, LinfKNumberTarget.PreservesBJAt T x) → LinfKNumberTarget.IsScalarMulIsometry T\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    (∀ A : Set (Fin n → ℝ), A ⊆ (Metric.closedBall (0 : Fin n → ℝ) 1).extremePoints ℝ →\n        (LinfKNumberTarget.IsKSet A ↔ Submodule.span ℝ A = ⊤)) ∧\n    (∃ A : Finset (Fin n → ℝ), A.card = n ∧ LinfKNumberTarget.IsKSet (A : Set (Fin n → ℝ))) ∧\n    (∀ A : Finset (Fin n → ℝ), LinfKNumberTarget.IsKSet (A : Set (Fin n → ℝ)) → n ≤ A.card)\n",
+    "state": "preparing",
+    "target_digest": "ac0acc0d55f10be785df22d8e5ed8a38d8f763aa9d3c3299dda6c9eaf7fdb0a4"
+  },
+  "target_id": "proposition"
+}

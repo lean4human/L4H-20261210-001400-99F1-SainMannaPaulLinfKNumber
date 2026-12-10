@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension two is included. Dimensions zero and one lie outside the stated range.",
+      "clause": "real-sup-norm-domain",
+      "conclusion": "The extreme points of this closed unit ball supply the candidates for the first conjunct.",
+      "definitions": "The real finite Pi type has the coordinate sup norm. The metric unit sphere and closed ball are centered at zero.",
+      "dependencies": "Mathlib supplies the norms on real finite products, metric balls and spheres, and real extreme points.",
+      "hypotheses": "The preprint uses real scalars for polyhedral spaces. The frozen claim assumes dimension at least two.",
+      "nonvacuity": "The coordinate index set is nonempty throughout the range, so the norm is a maximum of n absolute values.",
+      "quantifiers": "All three conjuncts share the universal natural-number dimension n with 2 ≤ n.",
+      "scope_and_credit": "The real-field convention is on p. 3 and the sup-norm coordinate geometry is on pp. 15–16.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The scalar t ranges over zero, positive and negative values. The vector y may be zero.",
+      "clause": "birkhoff-james-orthogonality-and-preservation",
+      "conclusion": "The predicate concludes Birkhoff–James orthogonality of the ordered pair T x and T y.",
+      "definitions": "BJOrth compares the norm of x to that of x plus t times y. PreservesBJAt applies the same comparison before and after T.",
+      "dependencies": "The definitions use the norm and real scalar action, and T is a real linear map.",
+      "hypotheses": "The preservation predicate at x assumes the ordered pair x and y is Birkhoff–James orthogonal.",
+      "nonvacuity": "The identity preserves the relation at each x and for every y, including every orthogonal direction.",
+      "quantifiers": "For ordered x and y the norm inequality quantifies over every real t. Preservation at x quantifies over every y.",
+      "scope_and_credit": "Page 2 gives the same inequality, written with the larger norm on the left, and the same forward implication.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero map is zero times the identity, and an original negative scalar gives its absolute value as the scale.",
+      "clause": "norm-scaling",
+      "conclusion": "For positive c, the map T divided by c is a linear isometry. At c = 0, norm definiteness gives the zero map.",
+      "definitions": "A scalar multiple of an isometry has norm scale equal to the absolute value of its scalar.",
+      "dependencies": "Norm preservation gives distance preservation by linearity. Definiteness is used when the scale is zero.",
+      "hypotheses": "The tested maps are real linear endomorphisms of the ambient normed space, and the scale is real.",
+      "nonvacuity": "The norm equation permits the identity with scale one and the zero map with scale zero.",
+      "quantifiers": "For each fixed operator T there exists one nonnegative scale c that works for every vector y.",
+      "scope_and_credit": "The paper defines linear isometry on p. 2 and includes the zero operator in its sup-norm argument on p. 16.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The definition admits an empty candidate, and the spanning criterion rules it out in these dimensions.",
+      "clause": "koldobsky-set",
+      "conclusion": "The preservation assumptions force one common nonnegative scale for all vectors of the space.",
+      "definitions": "IsKSet couples membership in the unit sphere with the implication from local preservation to global norm scaling.",
+      "dependencies": "PreservesBJAt supplies the all-y implication. IsScalarMulIsometry supplies the norm-scaling conclusion.",
+      "hypotheses": "Each T is an endomorphism. Every linear endomorphism is bounded on the finite-dimensional carrier.",
+      "nonvacuity": "The sphere condition is explicit, and the identity provides a preserving operator for every candidate subset.",
+      "quantifiers": "For each A, the predicate tests every linear T that preserves at each x in A and for every orthogonal direction y.",
+      "scope_and_credit": "This matches Definition 1 on p. 3 and the p. 2 definition of preservation at a point.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty vertex subset has proper span and fails the K-set condition in every dimension in scope.",
+      "clause": "extreme-point-criterion",
+      "conclusion": "Being a K-set implies full span, and full span of a set of vertices implies being a K-set.",
+      "definitions": "Extreme points are taken over ℝ in the closed unit ball. The top real submodule represents full span.",
+      "dependencies": "The clause uses IsKSet, real extreme points and real span. The fixed theorem provides both directions.",
+      "hypotheses": "The equivalence assumes the extreme-point inclusion, the real sup norm, and dimension at least two.",
+      "nonvacuity": "The cube vertices span and form a K-set. The fixed result also supplies a K-set with n vertices.",
+      "quantifiers": "In each admissible dimension the criterion quantifies over every subset A of the extreme points.",
+      "scope_and_credit": "This is the vertex specialization of the p. 17 question. Proposition 2.1 gives necessity. The pinned result gives the equivalence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The p. 16 three-element example has non-extreme points and belongs to the rest of the classification.",
+      "clause": "minimal-extreme-point-sets",
+      "conclusion": "Every spanning vertex set contains a basis subset, and removing any basis element destroys span.",
+      "definitions": "Definition 2 uses inclusion-minimality. A basis is a linearly independent spanning set.",
+      "dependencies": "The corollary uses the first conjunct and the fact that a finite spanning set contains a basis.",
+      "hypotheses": "Subsets of a set of vertices satisfy the same hypothesis, so the criterion applies to every subset.",
+      "nonvacuity": "There are bases among the cube vertices, so the classified family is nonempty in each allowed dimension.",
+      "quantifiers": "The basis corollary concerns each set of vertices and compares it with all its subsets.",
+      "scope_and_credit": "The README states a consequence of the spanning equivalence. The pinned Lean theorem directly encodes the equivalence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The instance n = 2 agrees with the two-element example already given in Remark 2.20(ii).",
+      "clause": "k-number-attainment",
+      "conclusion": "The witness gives an attained upper bound of n in the minimum of Definition 3.",
+      "definitions": "The Finset contains distinct vectors and its coercion to a set is what IsKSet tests.",
+      "dependencies": "The pinned proof uses vertex_basis and the sufficiency direction of the vertex criterion.",
+      "hypotheses": "The witness must be a K-set of exactly n elements, so its elements also lie on the unit sphere.",
+      "nonvacuity": "The witness makes the family of finite K-sets nonempty, as required for the K-number.",
+      "quantifiers": "For every n at least two the existential quantifier supplies a finite set in that dimension.",
+      "scope_and_credit": "The preprint supplies a finite upper bound and a two-dimensional example. TrureTuring provides cardinality n throughout the frozen range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An infinite cardinal exceeds each finite cardinal, so the finite lower bound suffices for the minimum.",
+      "clause": "k-number-lower-bound",
+      "conclusion": "The inequality is n ≤ A.card, which gives κ = n when paired with the n-element witness.",
+      "definitions": "A.card is finite cardinality and IsKSet is applied to the coerced ordinary set.",
+      "dependencies": "Proposition 2.1 requires spanning. A finite spanning set has at least as many elements as the dimension.",
+      "hypotheses": "The premise is the K-set condition under the shared dimension restriction, so points can be non-extreme.",
+      "nonvacuity": "The finite K-set from the previous conjunct meets the lower bound with equality.",
+      "quantifiers": "For each admissible n, the universal quantifier covers every finite set of vectors of that dimension.",
+      "scope_and_credit": "The preprint gives the spanning requirement. The third conjunct of the fixed TrureTuring theorem gives the lower bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7697e82ffbe679dca8df85ccb0349f07485f098c1efe08a4fec5913f808a8e42",
+  "repository": "lean4human/L4H-20261210-001400-99F1-SainMannaPaulLinfKNumber",
+  "reviewer_operation": "site-review-i6EE3kymacC4IApaB3z7M7jwskQl-AEtMTHl2CBlg8s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed preprint supplies the definitions and both parts of the question on p. 17. The frozen source registers the extreme-point specialization of the classification and the exact K-number in real dimensions n ≥ 2. The spanning equivalence gives both implications and entails the basis corollary by finite-dimensional linear algebra. Attainment and the lower bound for all finite K-sets give the minimum. The classification involving non-extreme points is a remaining independent question.",
+  "source_digest": "5f2eb5179e64b80028181287033e06adbb84d9264fd399b62a3613c3b3bf66a9",
+  "target_id": "proposition"
+}
